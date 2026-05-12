@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermano Gym — Le dépassement de soi, mesuré.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #D62828;
+  --red-dark: #a01f1f;
+  --red-glow: rgba(214,40,40,0.18);
+  --black: #0a0a0a;
+  --surface: #141414;
+  --surface2: #1c1c1c;
+  --surface3: #222;
+  --border: rgba(255,255,255,0.07);
+  --border-red: rgba(214,40,40,0.3);
+  --white: #ffffff;
+  --gray: #999;
+  --gray-light: #ccc;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── TYPOGRAPHY ─── */
+h1, h2, h3, h4, .display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5vw;
+  height: 72px;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--border);
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.nav-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 0.1em;
+}
+
+.nav-logo-text span {
+  color: var(--red);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--red);
+  color: var(--white) !important;
+  padding: 8px 20px;
+  border-radius: 2px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--red-dark) !important; color: var(--white) !important; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(10,10,10,0.98);
+  border-bottom: 0.5px solid var(--border);
+  padding: 24px 5vw;
+  z-index: 99;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mobile-menu a {
+  color: var(--gray-light);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.mobile-menu.open { display: flex; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 120px 5vw 80px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.8) 50%, rgba(10,10,10,0.6) 100%),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+  z-index: 0;
+}
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+.hero-line {
+  position: absolute;
+  left: 5vw;
+  top: 120px;
+  bottom: 80px;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--red), transparent);
+  z-index: 2;
+  opacity: 0.5;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.hero-badge::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--red);
+}
+
+.hero h1 {
+  font-size: clamp(68px, 12vw, 140px);
+  line-height: 0.9;
+  margin-bottom: 8px;
+}
+
+.hero h1 .outline {
+  -webkit-text-stroke: 1.5px var(--white);
+  color: transparent;
+}
+
+.hero h1 .red {
+  color: var(--red);
+}
+
+.hero-sub {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--gray);
+  margin: 28px 0 48px;
+  font-weight: 300;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.hero-sub strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: var(--white);
+  padding: 16px 36px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-primary:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px var(--red-glow);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  padding: 16px 36px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.25s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  position: absolute;
+  right: 5vw;
+  bottom: 100px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hero-stat {
+  text-align: right;
+}
+
+.hero-stat-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--red);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gray), transparent);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ─── SECTION BASE ─── */
+section {
+  padding: 100px 5vw;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.section-label::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--red);
+}
+
+.section-title {
+  font-size: clamp(40px, 7vw, 80px);
+  margin-bottom: 16px;
+  line-height: 0.95;
+}
+
+.section-sub {
+  font-size: 15px;
+  color: var(--gray);
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+/* ─── DIFFERENCE ─── */
+.diff-section {
+  background: var(--surface);
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 64px;
+  background: var(--border);
+}
+
+.diff-card {
+  background: var(--surface);
+  padding: 52px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.diff-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.diff-card:hover::before { transform: scaleX(1); }
+.diff-card:hover { background: var(--surface2); }
+
+.diff-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--red-glow);
+  border: 1px solid var(--border-red);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.diff-icon svg { width: 28px; height: 28px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+
+.diff-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  margin-bottom: 12px;
+  opacity: 0.6;
+}
+
+.diff-card h3 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+}
+
+.diff-card p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+.diff-tag {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 0.5px solid var(--border-red);
+  padding: 4px 10px;
+  border-radius: 1px;
+}
+
+/* ─── ABONNEMENTS ─── */
+.plans-section { background: var(--black); }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 64px;
+  background: var(--border);
+}
+
+.plan-card {
+  background: var(--surface);
+  padding: 48px 36px;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.plan-card.featured {
+  background: var(--surface2);
+  transform: translateY(-8px);
+  box-shadow: 0 0 60px rgba(214,40,40,0.15);
+  border-top: 2px solid var(--red);
+}
+
+.plan-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--red);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  white-space: nowrap;
+}
+
+.plan-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.plan-price-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.plan-price-currency {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--red);
+}
+
+.plan-price-period {
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.plan-desc {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 0.5px solid var(--border);
+  line-height: 1.7;
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--gray-light);
+  padding: 8px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.03);
+}
+
+.plan-features li svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--red);
+  fill: none;
+  stroke-width: 2.5;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.plan-features li.off {
+  color: rgba(255,255,255,0.25);
+  text-decoration: line-through;
+}
+
+.plan-features li.off svg { stroke: rgba(255,255,255,0.15); }
+
+.plan-cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+}
+
+.plan-cta:hover {
+  border-color: var(--red);
+  background: var(--red-glow);
+  color: var(--red);
+}
+
+.plan-card.featured .plan-cta {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+.plan-card.featured .plan-cta:hover {
+  background: var(--red-dark);
+}
+
+/* ─── FORMA APP ─── */
+.forma-section {
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.forma-section::before {
+  content: 'FORMA';
+  position: absolute;
+  right: -2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(120px, 22vw, 280px);
+  color: rgba(255,255,255,0.02);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.forma-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.forma-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  margin-top: 48px;
+}
+
+.forma-feat {
+  background: var(--surface2);
+  padding: 28px 24px;
+  transition: background 0.2s;
+}
+
+.forma-feat:hover { background: var(--surface3); }
+
+.forma-feat-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--red-glow);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.forma-feat-icon svg { width: 20px; height: 20px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+
+.forma-feat h4 {
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.forma-feat p { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* Phone mockup */
+.forma-phone {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.phone-frame {
+  width: 260px;
+  height: 520px;
+  background: var(--surface2);
+  border-radius: 36px;
+  border: 2px solid rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 40px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(214,40,40,0.08);
+}
+
+.phone-notch {
+  width: 80px;
+  height: 20px;
+  background: var(--black);
+  border-radius: 0 0 14px 14px;
+  margin: 0 auto 0;
+  position: relative;
+  z-index: 2;
+}
+
+.phone-screen {
+  padding: 8px 16px 20px;
+  height: calc(100% - 20px);
+  overflow: hidden;
+}
+
+.phone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.phone-greeting {
+  font-size: 11px;
+  color: var(--gray);
+}
+
+.phone-greeting strong {
+  display: block;
+  font-size: 15px;
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.phone-avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.phone-card {
+  background: var(--surface3);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 0.5px solid var(--border);
+}
+
+.phone-card-label {
+  font-size: 10px;
+  color: var(--gray);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.phone-card-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.phone-card-value span { font-size: 13px; color: var(--red); margin-left: 4px; }
+
+.phone-progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.phone-progress-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 2px;
+  width: 68%;
+}
+
+.phone-small-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.phone-small-card {
+  background: var(--surface3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--border);
+}
+
+.phone-small-card .label { font-size: 9px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.08em; }
+.phone-small-card .val { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--white); }
+.phone-small-card .val span { font-size: 10px; color: var(--red); }
+
+.phone-btn {
+  display: block;
+  width: 100%;
+  background: var(--red);
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  padding: 10px;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* ─── COMPARATIF ─── */
+.compare-section { background: var(--black); }
+
+.compare-table-wrap {
+  margin-top: 64px;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.compare-table th {
+  padding: 20px 24px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+
+.compare-table th.hermano { color: var(--red); border-bottom-color: var(--red); }
+.compare-table th.others { color: var(--gray); }
+
+.compare-table td {
+  padding: 14px 24px;
+  font-size: 14px;
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: middle;
+}
+
+.compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.compare-table td:first-child {
+  color: var(--gray);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: 180px;
+}
+
+.check { color: #22c55e; font-size: 18px; }
+.cross { color: rgba(255,255,255,0.2); font-size: 18px; }
+.partial { color: #f59e0b; font-size: 18px; }
+
+.compare-table td.hermano-col {
+  background: rgba(214,40,40,0.04);
+  border-left: 1px solid var(--border-red);
+  border-right: 1px solid var(--border-red);
+  font-weight: 600;
+  color: var(--white);
+}
+
+/* ─── TÉMOIGNAGES ─── */
+.testi-section { background: var(--surface); }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 64px;
+  background: var(--border);
+}
+
+.testi-card {
+  background: var(--surface);
+  padding: 44px 36px;
+  position: relative;
+}
+
+.testi-quote {
+  font-size: 48px;
+  color: var(--red);
+  opacity: 0.3;
+  font-family: 'Bebas Neue', sans-serif;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.testi-text {
+  font-size: 15px;
+  color: var(--gray-light);
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: 32px;
+}
+
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 0.5px solid var(--border);
+  padding-top: 24px;
+}
+
+.testi-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.testi-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.testi-role {
+  font-size: 12px;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+
+.testi-stars {
+  color: var(--red);
+  font-size: 12px;
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+}
+
+/* ─── LOCALISATION ─── */
+.local-section { background: var(--black); }
+
+.local-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 64px;
+}
+
+.local-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.local-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 24px;
+  background: var(--surface);
+  border-left: 2px solid var(--red);
+}
+
+.local-item-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.local-item-icon svg { width: 24px; height: 24px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+
+.local-item-title {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+
+.local-item-value {
+  font-size: 15px;
+  color: var(--white);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.map-placeholder {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 2px;
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, var(--border) 39px, var(--border) 40px);
+}
+
+.map-pin {
+  width: 56px;
+  height: 56px;
+  background: var(--red);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 30px var(--red-glow);
+}
+
+.map-pin::after {
+  content: '';
+  width: 18px;
+  height: 18px;
+  background: var(--black);
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.map-label {
+  position: relative;
+  z-index: 2;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+/* ─── CTA SECTION ─── */
+.cta-section {
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(214,40,40,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-inner .section-label { justify-content: center; }
+.cta-inner .section-label::after { display: none; }
+.cta-inner .section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--red); }
+
+.cta-form {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-input {
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  color: var(--white);
+  padding: 14px 20px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+  width: 100%;
+}
+
+.form-input:focus { border-color: var(--red); }
+.form-input::placeholder { color: rgba(255,255,255,0.25); }
+
+.form-select {
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  color: var(--white);
+  padding: 14px 20px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.form-select:focus { border-color: var(--red); }
+.form-select option { background: var(--surface2); }
+
+.form-error {
+  font-size: 12px;
+  color: var(--red);
+  text-align: left;
+  display: none;
+}
+
+.form-submit {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+  padding: 18px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  margin-top: 8px;
+}
+
+.form-submit:hover {
+  background: var(--red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 48px var(--red-glow);
+}
+
+.form-note {
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  margin-top: 8px;
+}
+
+.form-success {
+  display: none;
+  padding: 32px;
+  background: rgba(34,197,94,0.1);
+  border: 0.5px solid rgba(34,197,94,0.3);
+  text-align: center;
+}
+
+.form-success h3 {
+  font-size: 32px;
+  color: #22c55e;
+  margin-bottom: 8px;
+}
+
+.form-success p { color: var(--gray); font-size: 14px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--black);
+  border-top: 0.5px solid var(--border);
+  padding: 60px 5vw 40px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 48px;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: 32px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: 320px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 4px;
+}
+
+.footer-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--white);
+  letter-spacing: 0.1em;
+}
+
+.footer-logo-text span { color: var(--red); }
+
+.footer-col h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--gray);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.footer-col ul li a:hover { color: var(--white); }
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s;
+  color: var(--gray);
+  font-size: 16px;
+}
+
+.social-link:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-glow);
+}
+
+.social-link svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+}
+
+.footer-copy span { color: var(--red); }
+
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-legal a {
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-legal a:hover { color: var(--gray); }
+
+/* ─── ANIMATIONS ─── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up-d1 { transition-delay: 0.1s; }
+.fade-up-d2 { transition-delay: 0.2s; }
+.fade-up-d3 { transition-delay: 0.3s; }
+.fade-up-d4 { transition-delay: 0.4s; }
+.fade-up-d5 { transition-delay: 0.5s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .diff-grid { grid-template-columns: 1fr; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .plan-card.featured { transform: none; }
+  .forma-inner { grid-template-columns: 1fr; }
+  .forma-phone { display: none; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .local-inner { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 72px 5vw; }
+  .hero { padding: 100px 5vw 60px; }
+  .hero-stats { display: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .compare-table th, .compare-table td { padding: 12px 16px; font-size: 12px; }
+  .forma-features { grid-template-columns: 1fr; }
+}
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+  overflow: hidden;
+  background: var(--red);
+  padding: 14px 0;
+  white-space: nowrap;
+}
+
+.ticker-inner {
+  display: inline-flex;
+  animation: ticker 20s linear infinite;
+  gap: 0;
+}
+
+.ticker-inner span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.9);
+  padding: 0 40px;
+}
+
+.ticker-inner span::after {
+  content: '✦';
+  margin-left: 40px;
+  opacity: 0.5;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="16" width="6" height="8" rx="1.5" fill="#D62828"/>
+      <rect x="31" y="16" width="6" height="8" rx="1.5" fill="#D62828"/>
+      <rect x="9" y="18" width="22" height="4" rx="1" fill="white"/>
+      <path d="M20 8C17 8 15 10 15 12.5C15 15.5 17 17 20 17C23 17 25 15.5 25 12.5C25 10 23 8 20 8Z" fill="white"/>
+      <path d="M16 17L15 28L18 29L20 22L22 29L25 28L24 17" fill="white"/>
+      <path d="M15 28L12 34H16L18 29" fill="white"/>
+      <path d="M25 28L28 34H24L22 29" fill="white"/>
+    </svg>
+    <span class="nav-logo-text">HERMANO<span>GYM</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#difference">Notre différence</a></li>
+    <li><a href="#abonnements">Abonnements</a></li>
+    <li><a href="#forma">Forma App</a></li>
+    <li><a href="#location">Localisation</a></li>
+    <li><a href="#inscription" class="nav-cta">Rejoindre</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#difference" onclick="toggleMenu()">Notre différence</a>
+  <a href="#abonnements" onclick="toggleMenu()">Abonnements</a>
+  <a href="#forma" onclick="toggleMenu()">Forma App</a>
+  <a href="#location" onclick="toggleMenu()">Localisation</a>
+  <a href="#inscription" onclick="toggleMenu()">Rejoindre</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Namur — Place d'Armes</div>
+    <h1>
+      LE<br>
+      <span class="outline">DÉPASSEMENT</span><br>
+      DE <span class="red">SOI</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Mesuré. Guidé. Prouvé.</strong><br>
+      La seule salle de Namur qui combine coaching humain, kinésithérapie sur place et l'app exclusive <strong>Forma App</strong> — le tout dans un abonnement accessible.
+    </p>
+    <div class="hero-ctas">
+      <a href="#inscription" class="btn-primary">
+        Commencer ma transformation
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#forma" class="btn-secondary">
+        Découvrir Forma App
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-number">3</div>
+      <div class="hero-stat-label">Experts à disposition</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">20€</div>
+      <div class="hero-stat-label">Dès par mois</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-number">9–22h</div>
+      <div class="hero-stat-label">Ouverture quotidienne</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ─── TICKER ─── -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Coaching personnalisé</span>
+    <span>Forma App exclusive</span>
+    <span>Kiné sur place</span>
+    <span>Abonnements dès 20€</span>
+    <span>Namur — Place d'Armes</span>
+    <span>Dépassement de soi</span>
+    <span>Coaching personnalisé</span>
+    <span>Forma App exclusive</span>
+    <span>Kiné sur place</span>
+    <span>Abonnements dès 20€</span>
+    <span>Namur — Place d'Armes</span>
+    <span>Dépassement de soi</span>
+  </div>
+</div>
+
+<!-- ─── NOTRE DIFFÉRENCE ─── -->
+<section class="diff-section" id="difference">
+  <div class="fade-up">
+    <div class="section-label">Pourquoi nous ?</div>
+    <h2 class="section-title">CE QUI NOUS<br>REND <span style="color:var(--red)">DIFFÉRENTS</span></h2>
+    <p class="section-sub">Pas juste une salle. Un écosystème complet conçu pour que tu atteignes réellement tes objectifs.</p>
+  </div>
+
+  <div class="diff-grid">
+    <div class="diff-card fade-up fade-up-d1">
+      <div class="diff-num">01</div>
+      <div class="diff-icon">
+        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><polyline points="12 8 12 12 14 14"/></svg>
+      </div>
+      <h3>FORMA APP</h3>
+      <p>L'application exclusive développée sur mesure pour nos membres. Tracking calories, séances personnalisées, suivi de progression — ton coach de poche disponible 24h/24.</p>
+      <span class="diff-tag">Technologie exclusive</span>
+    </div>
+    <div class="diff-card fade-up fade-up-d2">
+      <div class="diff-num">02</div>
+      <div class="diff-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>COACH PERSONNEL</h3>
+      <p>Chaque abonnement inclut un suivi par un coach certifié. Pas de frais cachés, pas d'option payante. Un professionnel qui connaît tes objectifs et adapte ton programme.</p>
+      <span class="diff-tag">Inclus dans l'abonnement</span>
+    </div>
+    <div class="diff-card fade-up fade-up-d3">
+      <div class="diff-num">03</div>
+      <div class="diff-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>KINÉSITHÉRAPEUTE</h3>
+      <p>Un kiné indépendant disponible sur place pour prévenir les blessures, accélérer la récupération et adapter ton entraînement à ton corps. Unique à Namur.</p>
+      <span class="diff-tag">Sur place</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABONNEMENTS ─── -->
+<section class="plans-section" id="abonnements">
+  <div class="fade-up">
+    <div class="section-label">Tarifs</div>
+    <h2 class="section-title">NOS<br><span style="color:var(--red)">ABONNEMENTS</span></h2>
+    <p class="section-sub">Des formules pensées pour tous les budgets. Aucun frais caché, aucun engagement sur 12 mois.</p>
+  </div>
+
+  <div class="plans-grid">
+    <!-- BASIC -->
+    <div class="plan-card fade-up fade-up-d1">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price">
+        <span class="plan-price-currency">€</span>
+        <span class="plan-price-num">22</span>
+        <span class="plan-price-period">/mois</span>
+      </div>
+      <p class="plan-desc">L'entrée parfaite pour débuter. Accès complet à la salle et à Forma App inclus.</p>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Accès salle complète</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Forma App incluse</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 1 séance bilan/mois</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Cours collectifs</li>
+        <li class="off"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Coach perso dédié</li>
+        <li class="off"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Séances kiné</li>
+      </ul>
+      <a href="#inscription" class="plan-cta">Choisir Basic</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan-card featured fade-up fade-up-d2">
+      <div class="plan-badge">⚡ Le plus populaire</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">
+        <span class="plan-price-currency">€</span>
+        <span class="plan-price-num">34</span>
+        <span class="plan-price-period">/mois</span>
+      </div>
+      <p class="plan-desc">L'expérience complète. Coach perso inclus et suivi personnalisé via Forma App.</p>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Accès salle complète</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Forma App incluse</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Coach perso dédié</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Programme sur mesure</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Cours collectifs illimités</li>
+        <li class="off"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Séances kiné incluses</li>
+      </ul>
+      <a href="#inscription" class="plan-cta">Choisir Premium</a>
+    </div>
+
+    <!-- ELITE -->
+    <div class="plan-card fade-up fade-up-d3">
+      <div class="plan-name">Elite</div>
+      <div class="plan-price">
+        <span class="plan-price-currency">€</span>
+        <span class="plan-price-num">49</span>
+        <span class="plan-price-period">/mois</span>
+      </div>
+      <p class="plan-desc">L'offre ultime pour les athlètes sérieux. Tout inclus, zéro compromis.</p>
+      <ul class="plan-features">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Accès salle complète</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Forma App incluse</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Coach perso dédié</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> 2 séances kiné/mois</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Bilan nutrition mensuel</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Priorité réservation cours</li>
+      </ul>
+      <a href="#inscription" class="plan-cta">Choisir Elite</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FORMA APP ─── -->
+<section class="forma-section" id="forma">
+  <div class="forma-inner">
+    <div>
+      <div class="fade-up">
+        <div class="section-label">Technologie exclusive</div>
+        <h2 class="section-title">FORMA<br><span style="color:var(--red)">APP</span></h2>
+        <p class="section-sub">Développée en exclusivité pour Hermano Gym. Ton entraînement ne s'arrête plus aux portes de la salle.</p>
+      </div>
+
+      <div class="forma-features">
+        <div class="forma-feat fade-up fade-up-d1">
+          <div class="forma-feat-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4>Séances sur mesure</h4>
+          <p>L'app génère ton programme selon tes objectifs, ton niveau et ton temps disponible.</p>
+        </div>
+        <div class="forma-feat fade-up fade-up-d2">
+          <div class="forma-feat-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Tracking calories</h4>
+          <p>Suis ton apport calorique, tes macros et tes dépenses énergétiques en temps réel.</p>
+        </div>
+        <div class="forma-feat fade-up fade-up-d3">
+          <div class="forma-feat-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Progression mesurée</h4>
+          <p>Visualise tes progrès semaine par semaine : charges, répétitions, mensurations.</p>
+        </div>
+        <div class="forma-feat fade-up fade-up-d4">
+          <div class="forma-feat-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h4>Chat coach</h4>
+          <p>Envoie un message à ton coach directement depuis l'app. Réponse garantie sous 24h.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="forma-phone">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-greeting">
+              Bonjour,
+              <strong>THOMAS</strong>
+            </div>
+            <div class="phone-avatar">T</div>
+          </div>
+
+          <div class="phone-card">
+            <div class="phone-card-label">Calories brûlées</div>
+            <div class="phone-card-value">1 847 <span>kcal</span></div>
+            <div class="phone-progress-bar">
+              <div class="phone-progress-fill" style="width:68%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px">
+              <span style="font-size:9px;color:#666">Objectif : 2 700 kcal</span>
+              <span style="font-size:9px;color:#D62828;font-weight:600">68%</span>
+            </div>
+          </div>
+
+          <div class="phone-small-grid">
+            <div class="phone-small-card">
+              <div class="label">Séances</div>
+              <div class="val">4 <span>/sem</span></div>
+            </div>
+            <div class="phone-small-card">
+              <div class="label">Progression</div>
+              <div class="val">+12<span>%</span></div>
+            </div>
+          </div>
+
+          <div class="phone-card" style="margin-bottom:10px">
+            <div class="phone-card-label">Prochain entraînement</div>
+            <div style="font-size:13px;font-weight:600;margin-top:2px;color:white">Pectoraux — Deltoïdes</div>
+            <div style="font-size:10px;color:#666;margin-top:4px">Aujourd'hui · 19:30 · 6 exercices</div>
+          </div>
+
+          <button class="phone-btn">Lancer la séance →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPARATIF ─── -->
+<section class="compare-section" id="comparatif">
+  <div class="fade-up">
+    <div class="section-label">Comparatif</div>
+    <h2 class="section-title">NOUS VS<br><span style="color:var(--red)">LA CONCURRENCE</span></h2>
+    <p class="section-sub">Voyons pourquoi Hermano Gym est le meilleur choix à Namur.</p>
+  </div>
+
+  <div class="compare-table-wrap fade-up fade-up-d1">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="hermano">Hermano Gym</th>
+          <th class="others">Basic Fit</th>
+          <th class="others">Jims</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Prix mensuel</td>
+          <td class="hermano-col">Dès 22 €</td>
+          <td>Dès 25 €</td>
+          <td>Dès 55 €</td>
+        </tr>
+        <tr>
+          <td>Coach personnel inclus</td>
+          <td class="hermano-col"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">+€€€</span></td>
+        </tr>
+        <tr>
+          <td>Application dédiée</td>
+          <td class="hermano-col"><span class="check">✓ Forma App</span></td>
+          <td><span class="partial">Basique</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Kinésithérapeute sur place</td>
+          <td class="hermano-col"><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Tracking de progression</td>
+          <td class="hermano-col"><span class="check">✓ Avancé</span></td>
+          <td><span class="partial">Limité</span></td>
+          <td><span class="partial">Limité</span></td>
+        </tr>
+        <tr>
+          <td>Accueil humain</td>
+          <td class="hermano-col"><span class="check">✓ Personnel</span></td>
+          <td><span class="cross">Automatisé</span></td>
+          <td><span class="partial">Variable</span></td>
+        </tr>
+        <tr>
+          <td>Abordable étudiants</td>
+          <td class="hermano-col"><span class="check">✓</span></td>
+          <td><span class="partial">Oui</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Parking disponible</td>
+          <td class="hermano-col"><span class="check">✓ Souterrain</span></td>
+          <td><span class="partial">Variable</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ─── TÉMOIGNAGES ─── -->
+<section class="testi-section" id="temoignages">
+  <div class="fade-up">
+    <div class="section-label">Ils nous font confiance</div>
+    <h2 class="section-title">CE QU'ILS<br>EN <span style="color:var(--red)">DISENT</span></h2>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card fade-up fade-up-d1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Forma App a tout changé pour moi. Je vois enfin ma progression semaine après semaine. En 3 mois, j'ai pris 5 kg de muscle. Mon coach répond à mes questions en quelques heures. Impossible de trouver ça ailleurs à ce prix.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">KM</div>
+        <div>
+          <div class="testi-name">Karim M.</div>
+          <div class="testi-role">Étudiant, 21 ans — Abonné Premium</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card fade-up fade-up-d2">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Après une blessure au dos, j'avais peur de reprendre le sport. Le kiné sur place m'a créé un programme adapté. Aujourd'hui je soulève plus lourd qu'avant ma blessure. L'ambiance est familiale, on se connaît tous par prénom.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SL</div>
+        <div>
+          <div class="testi-name">Sophie L.</div>
+          <div class="testi-role">Salariée, 34 ans — Abonnée Elite</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card fade-up fade-up-d3">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">À 67 ans, je cherchais un endroit où je ne me sentirais pas perdu. Ici, le coach adapte les exercices à mes capacités. L'app est simple à utiliser. J'ai retrouvé de l'énergie et mon médecin est étonné de mes résultats.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JP</div>
+        <div>
+          <div class="testi-name">Jean-Pierre V.</div>
+          <div class="testi-role">Retraité, 67 ans — Abonné Basic</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOCALISATION ─── -->
+<section class="local-section" id="location">
+  <div class="fade-up">
+    <div class="section-label">Où nous trouver</div>
+    <h2 class="section-title">AU CŒUR DE<br><span style="color:var(--red)">NAMUR</span></h2>
+    <p class="section-sub">Facilement accessible en transport en commun, à vélo ou en voiture. Parking sous-terrain à deux pas.</p>
+  </div>
+
+  <div class="local-inner">
+    <div class="local-details">
+      <div class="local-item fade-up fade-up-d1">
+        <div class="local-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="local-item-title">Adresse</div>
+          <div class="local-item-value">Place d'Armes, 5000 Namur<br><span style="font-size:13px;color:var(--gray)">Au cœur du centre-ville</span></div>
+        </div>
+      </div>
+
+      <div class="local-item fade-up fade-up-d2">
+        <div class="local-item-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="local-item-title">Horaires d'ouverture</div>
+          <div class="local-item-value">Lundi – Vendredi : 7h – 22h<br>Samedi – Dimanche : 9h – 20h</div>
+        </div>
+      </div>
+
+      <div class="local-item fade-up fade-up-d3">
+        <div class="local-item-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <div>
+          <div class="local-item-title">Parking</div>
+          <div class="local-item-value">Parking souterrain Place d'Armes<br><span style="font-size:13px;color:var(--gray)">+ rue adjacente disponible</span></div>
+        </div>
+      </div>
+
+      <div class="local-item fade-up fade-up-d4">
+        <div class="local-item-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 16 17l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23.73 18v-.08z"/></svg>
+        </div>
+        <div>
+          <div class="local-item-title">Contact</div>
+          <div class="local-item-value">contact@hermano-gym.be<br>+32 81 00 00 00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder fade-up fade-up-d2">
+      <div class="map-pin"></div>
+      <div class="map-label">Place d'Armes, Namur</div>
+      <div style="font-size:12px;color:var(--gray);margin-top:4px;position:relative;z-index:2">5000 Namur, Belgique</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA / INSCRIPTION ─── -->
+<section class="cta-section" id="inscription">
+  <div class="cta-inner">
+    <div class="fade-up">
+      <div class="section-label">Prêt à commencer ?</div>
+      <h2 class="section-title">REJOINS LA FAMILLE<br><span style="color:var(--red)">HERMANO</span></h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center">Remplis le formulaire et on te recontacte sous 24h pour te présenter la salle et t'offrir une séance découverte gratuite.</p>
+    </div>
+
+    <form class="cta-form fade-up fade-up-d1" id="signupForm" novalidate>
+      <div class="form-row">
+        <div>
+          <input type="text" class="form-input" id="firstName" placeholder="Ton prénom" required>
+          <div class="form-error" id="firstNameError">Prénom requis</div>
+        </div>
+        <div>
+          <input type="text" class="form-input" id="lastName" placeholder="Ton nom">
+        </div>
+      </div>
+      <div>
+        <input type="email" class="form-input" id="email" placeholder="Ton adresse email" required>
+        <div class="form-error" id="emailError">Email valide requis</div>
+      </div>
+      <div>
+        <input type="tel" class="form-input" id="phone" placeholder="Ton numéro (optionnel)">
+      </div>
+      <div>
+        <select class="form-select" id="goal" required>
+          <option value="" disabled selected>Ton objectif principal</option>
+          <option value="muscle">Prise de masse musculaire</option>
+          <option value="weight">Perte de poids</option>
+          <option value="fitness">Forme générale et bien-être</option>
+          <option value="rehab">Rééducation / récupération</option>
+          <option value="perf">Performance sportive</option>
+        </select>
+        <div class="form-error" id="goalError">Sélectionne un objectif</div>
+      </div>
+      <div>
+        <select class="form-select" id="plan">
+          <option value="" disabled selected>Abonnement souhaité (optionnel)</option>
+          <option value="basic">Basic — 22€/mois</option>
+          <option value="premium">Premium — 34€/mois</option>
+          <option value="elite">Elite — 49€/mois</option>
+          <option value="unknown">Je ne sais pas encore</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit">Réserver ma séance découverte gratuite →</button>
+      <p class="form-note">Aucun engagement. Pas de spam. On te répond sous 24h.</p>
+    </form>
+
+    <div class="form-success fade-up" id="formSuccess">
+      <h3>C'est parti !</h3>
+      <p>On a bien reçu ta demande. Notre équipe te contacte dans les prochaines 24 heures pour organiser ta séance découverte. Bienvenue dans la famille Hermano !</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+          <rect x="3" y="16" width="6" height="8" rx="1.5" fill="#D62828"/>
+          <rect x="31" y="16" width="6" height="8" rx="1.5" fill="#D62828"/>
+          <rect x="9" y="18" width="22" height="4" rx="1" fill="white"/>
+          <path d="M20 8C17 8 15 10 15 12.5C15 15.5 17 17 20 17C23 17 25 15.5 25 12.5C25 10 23 8 20 8Z" fill="white"/>
+          <path d="M16 17L15 28L18 29L20 22L22 29L25 28L24 17" fill="white"/>
+        </svg>
+        <span class="footer-logo-text">HERMANO<span>GYM</span></span>
+      </a>
+      <p>La seule salle de Namur qui offre coaching humain, kinésithérapie sur place et application exclusive dans un abonnement accessible. Le dépassement de soi, mesuré.</p>
+
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#difference">Notre différence</a></li>
+        <li><a href="#abonnements">Abonnements</a></li>
+        <li><a href="#forma">Forma App</a></li>
+        <li><a href="#comparatif">Comparatif</a></li>
+        <li><a href="#temoignages">Témoignages</a></li>
+        <li><a href="#location">Localisation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">Place d'Armes, 5000 Namur</a></li>
+        <li><a href="tel:+3281000000">+32 81 00 00 00</a></li>
+        <li><a href="mailto:contact@hermano-gym.be">contact@hermano-gym.be</a></li>
+        <li><a href="#inscription">Séance découverte gratuite</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 <span>Hermano Gym</span> — Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">CGV</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── MOBILE MENU ───
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ─── NAV SCROLL STYLE ───
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 60) {
+    nav.style.background = 'rgba(10,10,10,0.98)';
+  } else {
+    nav.style.background = 'rgba(10,10,10,0.92)';
+  }
+});
+
+// ─── FORM VALIDATION ───
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const goal = document.getElementById('goal').value;
+
+  // Reset errors
+  document.querySelectorAll('.form-error').forEach(el => el.style.display = 'none');
+
+  if (!firstName) {
+    document.getElementById('firstNameError').style.display = 'block';
+    valid = false;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email || !emailRegex.test(email)) {
+    document.getElementById('emailError').style.display = 'block';
+    valid = false;
+  }
+
+  if (!goal) {
+    document.getElementById('goalError').style.display = 'block';
+    valid = false;
+  }
+
+  if (valid) {
+    document.getElementById('signupForm').style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    success.classList.add('visible');
+  }
+});
+
+// ─── SMOOTH ANCHOR ───
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      const offset = 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
